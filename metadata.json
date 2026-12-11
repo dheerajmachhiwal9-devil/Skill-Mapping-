@@ -1,0 +1,6 @@
+{
+  "name": "SKILLMAP",
+  "description": "Dynamic Skill Intelligence Platform — Mapping Student Capabilities with Evolving Industry Requirements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
