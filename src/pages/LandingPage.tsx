@@ -12,6 +12,9 @@ import {
 import { api } from '../services/api';
 import { useAuth } from '../context/AuthContext';
 import { ResilientImage } from '../components/ui/VisualFallback';
+import heroSkillmapImg from '../assets/images/hero_skillmap_intelligence_1797004915422.jpg';
+import featureResumeImg from '../assets/images/feature_resume_engine_1797004913983.jpg';
+import featurePathwayImg from '../assets/images/feature_career_pathway_1797004914154.jpg';
 
 interface PublicOverview {
   industryRolesCount: number;
@@ -284,7 +287,7 @@ export default function LandingPage() {
               >
                 <div className="relative h-56 sm:h-64 w-full overflow-hidden border-b border-slate-800">
                   <ResilientImage
-                    src="/src/assets/images/hero_skillmap_intelligence_1797004915422.jpg"
+                    src={heroSkillmapImg}
                     alt="SKILLMAP interconnected skill pathways visualization"
                     fallbackTitle="SKILLMAP Intelligence Graph"
                     className="h-full w-full object-cover"
@@ -428,7 +431,7 @@ export default function LandingPage() {
                 </div>
                 <div className="h-60 md:h-full min-h-[240px] border-t md:border-t-0 md:border-l border-slate-800">
                   <ResilientImage
-                    src="/src/assets/images/feature_resume_engine_1797004913983.jpg"
+                    src={featureResumeImg}
                     alt="Document parsing into structured technical nodes"
                     fallbackTitle="PDF Resume Analyzer"
                     className="h-full w-full object-cover"
@@ -474,7 +477,7 @@ export default function LandingPage() {
               <div className="lg:col-span-2 rounded-xl border border-slate-800 bg-[#111827] overflow-hidden grid grid-cols-1 md:grid-cols-2">
                 <div className="h-60 md:h-full min-h-[240px] border-b md:border-b-0 md:border-r border-slate-800">
                   <ResilientImage
-                    src="/src/assets/images/feature_career_pathway_1797004914154.jpg"
+                    src={featurePathwayImg}
                     alt="Ascending career learning pathway visualization"
                     fallbackTitle="Personalized Learning Roadmap"
                     className="h-full w-full object-cover"

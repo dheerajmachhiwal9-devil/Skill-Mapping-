@@ -107,5 +107,8 @@ npm start
 ---
 
 ## Deployment Notes
-- Host the unified Express + Vite build on **Cloud Run**, **Render**, or **Railway** (`npm run build && npm start`), backed by **MongoDB Atlas**.
+- **Unified Full-Stack Hosting (Recommended):** Host both Express and the built Vite frontend on **Cloud Run**, **Render**, or **Railway** (`npm run build && npm start`), backed by **MongoDB Atlas**.
+- **GitHub Pages (Frontend Only):**
+  1. In your GitHub repository, open **Settings → Pages** and set **Source** to **GitHub Actions** (the included `.github/workflows/deploy-pages.yml` builds `dist/` automatically instead of serving unbuilt source `index.html`).
+  2. GitHub Pages cannot run the Node.js/Express backend (`server.ts`). Host the backend on Render, Railway, or Cloud Run and set `VITE_API_URL` (e.g. `https://your-api.onrender.com/api`) in your GitHub Actions repository variables for full authentication, resume parsing, and database features.
 - Never commit `.env`, `./data/`, or `./uploads/` to version control.

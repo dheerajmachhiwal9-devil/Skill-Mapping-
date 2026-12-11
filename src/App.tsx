@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { AuthProvider, useAuth, type UserRole } from './context/AuthContext';
 import { ThemeProvider } from './context/ThemeContext';
 import AdminDashboard from './dashboard/AdminDashboard';
@@ -7,6 +7,10 @@ import RecruiterDashboard from './dashboard/RecruiterDashboard';
 import StudentDashboard from './dashboard/StudentDashboard';
 import AuthPage from './pages/AuthPage';
 import LandingPage from './pages/LandingPage';
+
+const useHashRouting =
+  import.meta.env.VITE_HASH_ROUTER === 'true' ||
+  (typeof window !== 'undefined' && window.location.hostname.endsWith('github.io'));
 
 function RoleProtectedRoute({
   allowedRole,
@@ -39,10 +43,11 @@ function RoleProtectedRoute({
 }
 
 export default function App() {
+  const Router = useHashRouting ? HashRouter : BrowserRouter;
   return (
     <ThemeProvider>
       <AuthProvider>
-        <BrowserRouter>
+        <Router>
           <Routes>
             <Route path="/" element={<LandingPage />} />
             <Route path="/auth" element={<AuthPage />} />
@@ -72,7 +77,7 @@ export default function App() {
             />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-        </BrowserRouter>
+        </Router>
       </AuthProvider>
     </ThemeProvider>
   );

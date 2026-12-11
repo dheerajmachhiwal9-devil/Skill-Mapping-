@@ -19,6 +19,7 @@ async function bootstrapServer() {
 
   const allowedOrigins = new Set<string>();
   if (process.env.APP_URL) allowedOrigins.add(process.env.APP_URL.replace(/\/$/, ''));
+  if (process.env.FRONTEND_ORIGIN) allowedOrigins.add(process.env.FRONTEND_ORIGIN.replace(/\/$/, ''));
   allowedOrigins.add('http://localhost:3000');
   allowedOrigins.add('http://localhost:5173');
 
@@ -26,10 +27,14 @@ async function bootstrapServer() {
     cors({
       origin: (origin, callback) => {
         if (!origin) return callback(null, true);
-        if (allowedOrigins.has(origin) || origin.endsWith('.run.app')) {
+        if (
+          allowedOrigins.has(origin) ||
+          origin.endsWith('.run.app') ||
+          origin.endsWith('.github.io')
+        ) {
           return callback(null, true);
         }
-        return callback(null, true);
+        return callback(new Error('Not allowed by CORS'));
       },
       credentials: true,
     })
