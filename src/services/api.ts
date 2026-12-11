@@ -10,7 +10,10 @@ export function getAuthToken(): string | null {
   return inMemoryToken;
 }
 
-const API_BASE_URL = (import.meta.env.VITE_API_URL as string | undefined)?.trim() || '/api';
+const API_BASE_URL =
+  (typeof import.meta !== 'undefined' && (import.meta as any).env?.VITE_API_URL
+    ? String((import.meta as any).env.VITE_API_URL).trim()
+    : '') || '/api';
 
 export const api = axios.create({
   baseURL: API_BASE_URL,
